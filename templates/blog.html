@@ -8,8 +8,8 @@
 </section>
 <div class="articles">
   <article class="card"><p class="eyebrow">01 · THE PIPELINE</p><h2>How a model result is produced</h2><p>The form accepts comma-separated keywords from a fixed vocabulary. Flask marks the matching positions in a binary vector, then submits that vector to the linear SVC. Unsupported terms are rejected rather than guessed.</p></article>
-  <article class="card"><p class="eyebrow">02 · USING THE DEMO</p><h2>Try a fictional example</h2><p>On Home, choose <strong>Fill example</strong> and select <strong>Run model</strong>. The result is a label learned from the dataset. Open <strong>Disease Image</strong> to see a credited sample when the label has one.</p></article>
-  <article class="card"><p class="eyebrow">03 · LIMITATIONS</p><h2>Why the app can show no image</h2><p>A photo belongs to its specific reference condition. When an image is missing, the demo says so instead of reusing an unrelated photo. The output is for learning about the software, not identifying a real condition.</p></article>
+  <article class="card"><p class="eyebrow">02 · USING THE DEMO</p><h2>Try a fictional example</h2><p>On Home, choose <strong>Fill example</strong> and select <strong>Run model</strong>. The result is a label learned from the dataset. Open <strong>Disease Image</strong> to see the illustration for that result and an optional CDC photo where available.</p></article>
+  <article class="card"><p class="eyebrow">03 · LIMITATIONS</p><h2>Illustrations and reference photos</h2><p>Every model label has a clearly marked educational schematic. Some labels also have a credited clinical reference photo. Neither should be used to identify a real condition.</p></article>
 </div>
 <div class="page-actions"><a class="primary" href="{{ url_for('index') }}">Back to the demo</a><a class="quiet" href="{{ url_for('about') }}">About the project</a></div>
 {% endblock %}

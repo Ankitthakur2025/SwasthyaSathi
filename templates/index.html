@@ -33,7 +33,7 @@
 <section class="card result" id="result" tabindex="-1" aria-labelledby="result-title">
   <p class="eyebrow">MODEL OUTPUT · NOT A DIAGNOSIS</p>
   <h2 id="result-title">{{ predicted_disease }}</h2>
-  <p class="muted">Explore the corresponding dataset entries or the educational image, when available.</p>
+  <p class="muted">Explore the dataset entries and an educational illustration for this label.</p>
   <div class="result-actions">
     {% for key, label in [('description','Description'),('image','Disease Image'),('precautions','Precautions'),('medications','Medication data'),('diet','Diet data'),('workout','Activity data')] %}
     <button class="quiet" type="button" data-open="{{ key }}">{{ label }}</button>
@@ -53,14 +53,19 @@
   {% set reference = images.get(predicted_disease | trim | lower) %}
   {% call panel('image','Disease Image') %}
     <p><strong>{{ predicted_disease }}</strong></p>
+    <figure class="condition-illustration">
+      <img src="{{ url_for('condition_illustration', condition_id=condition_id) }}" alt="{{ visual.title }}: {{ visual.focus }}">
+      <figcaption>Educational illustration · {{ visual.focus }}</figcaption>
+    </figure>
     {% if reference %}
-    <figure><img data-reference src="/images/disease/{{ reference[0] }}" alt="{{ reference[1] }}">
-    <figcaption>{{ reference[1] }}. <a href="https://wwwn.cdc.gov/phil/Details.aspx?pid={{ reference[3] }}">{{ reference[2] }} (CDC PHIL)</a></figcaption></figure>
-    <p data-image-error role="status" hidden>The reference image could not load.</p>
-    {% else %}
-    <p class="muted">No reference image is available for this condition.</p>
+    <details class="reference-photo">
+      <summary>Show CDC reference photo</summary>
+      <figure><img data-reference loading="lazy" src="/images/disease/{{ reference[0] }}" alt="{{ reference[1] }}">
+      <figcaption>{{ reference[1] }}. <a href="https://wwwn.cdc.gov/phil/Details.aspx?pid={{ reference[3] }}">{{ reference[2] }} (CDC PHIL)</a></figcaption></figure>
+      <p data-image-error role="status" hidden>The reference photo could not load. The illustration is still available above.</p>
+    </details>
     {% endif %}
-    <p class="small muted">Educational example only. Photographs cannot be used to diagnose this result.</p>
+    <p class="small muted">Visual examples are for education, not diagnosis.</p>
   {% endcall %}
 </section>
 {% endif %}

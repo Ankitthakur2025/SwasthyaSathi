@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" role="img" aria-labelledby="title desc">
+  <title id="title">{{ visual.title }} educational illustration</title>
+  <desc id="desc">{{ visual.focus }}. A schematic, not a clinical photograph.</desc>
+  <rect width="620" height="360" rx="26" fill="#eff7f3"/>
+  <rect x="19" y="19" width="582" height="322" rx="19" fill="#fff" stroke="#b9d3ca"/>
+  <rect x="40" y="35" width="540" height="171" rx="17" fill="#e2f1ea"/>
+  <path d="M58 57h17m-17 0v17m504-17h-17m17 0v17M58 183h17m-17 0v-17m504 17h-17m17 0v-17" fill="none" stroke="#a6c9bc" stroke-width="2"/>
+  <circle cx="310" cy="119" r="69" fill="#f5fbf8" stroke="#c8e0d4" stroke-dasharray="3 5"/>
+  <g transform="translate(250 59)" fill="#a8d1c0" stroke="#285f56" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  {% if visual.system == 'liver' %}
+    <path d="M8 58c13-29 47-39 76-37 20 1 29 6 29 17-2 14-23 22-43 31-17 7-22 22-40 24C13 94 5 77 8 58Z"/>
+    <path fill="none" d="M61 25c-7 12-7 30 0 43m7 3c5 12 2 22-6 31m6-31 13 10"/>
+  {% elif visual.system == 'skin' %}
+    <rect x="12" y="26" width="96" height="69" rx="9"/><path fill="none" d="M12 50h96m-96 19h96m-58-43c2 12 17 29 10 57"/>
+    <circle cx="65" cy="52" r="12" fill="#f5bd96"/><circle cx="80" cy="61" r="4" fill="#f5bd96"/>
+  {% elif visual.system == 'lungs' %}
+    <path d="M55 39C42 26 32 26 24 37 14 50 8 69 11 90c3 16 23 13 40 3 3-2 4-4 4-10Zm10 0c13-13 23-13 31-2 10 13 16 32 13 53-3 16-23 13-40 3-3-2-4-4-4-10Z"/>
+    <path fill="none" d="M60 15v40L34 77m26-22 25 22m-51 0-10 2m61-2 10 2"/>
+  {% elif visual.system == 'stomach' %}
+    <path d="M49 15h14v27c15-13 37-9 42 12 5 23-12 42-36 45-19 2-29-7-37-5-6 1-7 5-8 10H12c0-16 10-23 25-22 16 4 21-17 12-31Z"/>
+    <path fill="none" d="M60 63c10 12 19 12 33 8"/>
+  {% elif visual.system == 'bowel' %}
+    <rect x="15" y="19" width="90" height="74" rx="16" fill="none" stroke-width="11"/><path fill="none" d="M29 40h55q12 0 12 8t-12 8H42q-12 0-12 10t12 10h52M60 94v13"/>
+  {% elif visual.system == 'brain' %}
+    <path d="M26 94C10 87 8 74 14 63c-1-15 8-23 19-25 0-14 14-20 27-17 10-8 25-7 32 3 11 4 16 13 14 22 10 12 8 28 2 37-5 9-15 13-26 14l-9 11-14-17Z"/>
+    <path fill="none" d="M46 31c-2 15 10 22 20 20m24-19c-9 9-13 20-10 29M23 57c9-7 18-5 24 2m-9 27c4-10 18-16 29-9m24-5c-5 2-9 9-7 16"/>
+  {% elif visual.system == 'thyroid' %}
+    <path d="M54 69C52 61 41 22 29 29c-16 7-11 25-8 43 3 17 16 28 31 12l8-9 8 9c15 16 28 5 31-12 3-18 8-36-8-43-12-7-23 32-25 40Z"/>
+    <path d="M60 15v31m-7-22h14m-14 10h14" fill="none"/>
+  {% elif visual.system == 'joint' %}
+    <path d="M41 17h25v26l14 17c5 8-2 18-12 16l-8-3-10 3c-11 3-19-6-15-15l7-18Zm1 69c7-5 27-7 39-1l-8 9v11H51l-1-11Z"/>
+    <path fill="none" stroke="#dc905f" d="M36 80c12-2 27-2 49 0"/>
+  {% elif visual.system == 'spine' %}
+    {% for y in [22,39,56,73,90] %}<rect x="{{ 44 if loop.index is odd else 48 }}" y="{{ y }}" width="38" height="13" rx="5"/>{% endfor %}
+    <path d="M22 40h17m-9-8 9 8-9 8" fill="none" stroke="#dc905f"/>
+  {% elif visual.system == 'heart' %}
+    <path d="M61 106C44 90 14 69 14 46 14 19 43 17 61 39 75 17 105 20 106 46c1 23-25 45-45 60Z"/>
+    <path d="M60 52c-3 7-4 19-3 29m4-29 14 14m-14-14-13 9" fill="none" stroke="#bd6a42"/>
+  {% elif visual.system == 'vessel' %}
+    <path d="M17 22c15 23 22 40 54 41h34v27H67C30 88 20 67 15 52Z"/><path d="M56 71 42 38m29 37 13 22" fill="none"/>
+    <path d="M27 49q20 27 51 27h18" fill="none" stroke="#dc905f"/>
+  {% elif visual.system == 'ear' %}
+    <path d="M31 68C15 35 37 17 62 20c24 3 37 25 26 47-6 12-17 13-20 30-1 9-16 12-24 3-5-6-5-16-3-21"/>
+    <path fill="none" d="M46 42c16-12 35 3 29 17-4 10-15 12-18 23m0-33c-7-2-11 3-11 8"/>
+  {% elif visual.system == 'eye' %}
+    <path d="M10 60Q59 6 110 60 60 114 10 60Z"/><circle cx="60" cy="60" r="20" fill="#f5bd96"/><circle cx="60" cy="60" r="6" fill="#285f56"/>
+  {% elif visual.system == 'urinary' %}
+    <path d="M37 23c-16-7-27 13-23 32 3 15 20 21 27 9-18-3-7-13 0-22 3-7 1-15-4-19Zm46 0c16-7 27 13 23 32-3 15-20 21-27 9 18-3 7-13 0-22-3-7-1-15 4-19Z"/>
+    <path d="M38 58q10 7 10 30m34-30q-10 7-10 30"/><path d="M48 84q12-7 24 0v10q-12 14-24 0Z"/>
+  {% elif visual.system == 'glucose' %}
+    <path d="M60 17C47 39 30 55 30 74a30 30 0 0 0 60 0c0-19-17-35-30-57Z"/>
+    <path fill="none" d="M44 75h32m-16-16v32"/>
+  {% elif visual.system == 'vector' %}
+    <ellipse cx="60" cy="76" rx="10" ry="20"/><circle cx="60" cy="52" r="8"/><path d="M60 45 67 29m-11 15-7-12m-1 23C29 32 13 39 15 48s14 17 32 19m25-12c19-23 35-16 33-7S91 65 73 67"/>
+    <path fill="none" d="m50 68-18 8-8 12m26-6-11 10-5 12m36-36 18 8 8 12m-26-6 11 10 5 12"/>
+  {% elif visual.system == 'airway' %}
+    <path d="M45 22c15 0 31 11 34 26 0 9 1 13 9 19l-13 5-4 21H43l-6-17c-17-8-20-25-13-40 4-8 13-14 21-14Z"/>
+    <path fill="none" stroke="#bd6a42" d="M77 58H59v16l8 14"/>
+  {% else %}
+    <path d="M60 18c14 13 25 14 37 16v26c0 20-15 36-37 46-23-10-37-26-37-46V34c12-2 23-3 37-16Z"/>
+    <path fill="none" d="M60 46v30m-15-15h30"/>
+  {% endif %}
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <rect x="444" y="156" width="122" height="30" rx="15" fill="#285f56"/>
+    <text x="505" y="176" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" letter-spacing="1">{{ visual.tag }}</text>
+    <text x="45" y="234" fill="#2e7062" font-size="12" font-weight="700" letter-spacing="2">EDUCATIONAL SCHEMATIC</text>
+    <text x="45" y="269" fill="#143632" font-size="26" font-weight="700">{{ visual.title }}</text>
+    <text x="45" y="296" fill="#365c53" font-size="16">{{ visual.focus }}</text>
+    <text x="45" y="319" fill="#365c53" font-size="12">Not a clinical photo or a diagnosis.</text>
+  </g>
+</svg>

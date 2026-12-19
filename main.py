@@ -1,4 +1,5 @@
-from flask import Flask, redirect, render_template, request, send_from_directory, url_for  # Import jsonify
+from flask import Flask, Response, abort, redirect, render_template, request, send_from_directory, url_for
+from condition_visuals import VISUALS  # Import jsonify
 import numpy as np
 import pandas as pd
 import pickle
@@ -51,7 +52,7 @@ def get_predicted_value(patient_symptoms):
     input_vector = np.zeros(len(symptoms_dict))
     for item in patient_symptoms:
         input_vector[symptoms_dict[item]] = 1
-    return diseases_list[svc.predict([input_vector])[0]]
+    return int(svc.predict([input_vector])[0])
 
 
 
@@ -66,6 +67,17 @@ def index():
 @app.get("/index")
 def legacy_index():
     return redirect(url_for("index"), code=301)
+
+
+@app.get("/condition-visuals/<int:condition_id>.svg")
+def condition_illustration(condition_id):
+    visual = VISUALS.get(condition_id)
+    if visual is None:
+        abort(404)
+    return Response(render_template("condition_visual.svg", visual=visual),
+                    mimetype="image/svg+xml",
+                    headers={"Cache-Control": "public, max-age=3600",
+                             "X-Content-Type-Options": "nosniff"})
 
 
 @app.get("/images/disease/<path:filename>")
@@ -92,12 +104,14 @@ def home():
             user_symptoms = [symptom.strip("[]' ") for symptom in user_symptoms]
             if any(symptom not in symptoms_dict for symptom in user_symptoms):
                 return render_template("index.html", message="Please enter supported symptom names separated by commas.")
-            predicted_disease = get_predicted_value(user_symptoms)
+            condition_id = get_predicted_value(user_symptoms)
+            predicted_disease = diseases_list[condition_id]
             dis_des, precautions, medications, rec_diet, workout = helper(predicted_disease)
 
             my_precautions = list(precautions[0]) if precautions else []
 
             return render_template('index.html', predicted_disease=predicted_disease, dis_des=dis_des,
+                                   condition_id=condition_id, visual=VISUALS[condition_id],
                                    my_precautions=my_precautions, medications=medications, my_diet=rec_diet,
                                    workout=workout)
 
