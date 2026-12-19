@@ -24,3 +24,7 @@ Open http://127.0.0.1:5000/. To exercise the form with fictional inputs, enter i
 ## Scope
 
 Not clinically validated. Do not use this demo for diagnosis, medication, or treatment. Use fictional inputs only. The experimental chatbot is not included. Never load a pickle from an untrusted source.
+
+## Project credit and rights
+
+© 2026 Ankit, for his original contributions to SwasthyaSathi. This notice does not apply to third-party code, datasets, libraries, or reference photos, which remain subject to their respective terms.
