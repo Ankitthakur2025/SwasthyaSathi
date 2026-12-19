@@ -4,9 +4,9 @@
 
 [Try the live demo](https://swasthyasathi-nine.vercel.app/) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Project credit and rights](#project-credit-and-rights)
 
-![SwasthyaSathi symptom input form in an earlier version of the Flask app](https://raw.githubusercontent.com/Ankitthakur2025/ankit-thakur-portfolio.dev/a99293ae789e484e49184d0cb45f302a01b38fc7/assets/images/projects/Swasthyasathi.png)
+![Current SwasthyaSathi home screen with the sample symptom input form](https://raw.githubusercontent.com/Ankitthakur2025/ankit-thakur-portfolio.dev/3d3c3030f5032da564c6d38385cb27ee49f0366c/assets/images/projects/Swasthyasathi.png)
 
-*Earlier version of the symptom input screen. Open the live demo to see the current interface.*
+*The live demo’s home screen. Use **Fill example** to try it with fictional inputs.*
 
 ## What I built
 
