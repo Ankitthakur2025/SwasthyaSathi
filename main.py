@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template, jsonify, send_from_directory  # Import jsonify
+from flask import Flask, redirect, render_template, request, send_from_directory, url_for  # Import jsonify
 import numpy as np
 import pandas as pd
 import pickle
@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 # flask app
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/assets", static_url_path="/assets")
 # load databasedataset===================================
 sym_des = pd.read_csv(ROOT / "symtoms_df.csv")
 precautions = pd.read_csv(ROOT / "precautions_df.csv")
@@ -63,6 +63,11 @@ def get_predicted_value(patient_symptoms):
 def index():
     return render_template("index.html")
 
+@app.get("/index")
+def legacy_index():
+    return redirect(url_for("index"), code=301)
+
+
 @app.get("/images/disease/<path:filename>")
 def disease_image(filename):
     return send_from_directory(ROOT / "public" / "images" / "disease", filename)
@@ -90,9 +95,7 @@ def home():
             predicted_disease = get_predicted_value(user_symptoms)
             dis_des, precautions, medications, rec_diet, workout = helper(predicted_disease)
 
-            my_precautions = []
-            for i in precautions[0]:
-                my_precautions.append(i)
+            my_precautions = list(precautions[0]) if precautions else []
 
             return render_template('index.html', predicted_disease=predicted_disease, dis_des=dis_des,
                                    my_precautions=my_precautions, medications=medications, my_diet=rec_diet,

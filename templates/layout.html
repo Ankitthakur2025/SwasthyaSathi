@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SwasthyaSathi, an academic Flask and machine learning demo.">
+  <title>{% block title %}SwasthyaSathi{% endblock %}</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap navbar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">+</span>SwasthyaSathi</a>
+    <nav aria-label="Main navigation">
+      <a href="{{ url_for('index') }}"{% if request.endpoint in ('index','home') %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ url_for('about') }}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ url_for('blog') }}"{% if request.endpoint == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">{% block content %}{% endblock %}</main>
+<footer class="wrap footer"><span>SwasthyaSathi · Academic ML project</span><a href="https://github.com/Ankitthakur2025/SwasthyaSathi">View source on GitHub ↗</a></footer>
+</body>
+</html>
