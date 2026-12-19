@@ -502,33 +502,41 @@
         </div>
     </div>
 
-<!-- Image Modal -->
-<!-- Image Modal -->
+<!-- Disease image: use only a reference for the exact predicted label. -->
+{% set images = {
+    'fungal infection': ('ringworm.jpg', 'Example of ringworm (tinea corporis) on an arm', 'CDC / Dr. Lucille K. Georg', '17784'),
+    'chicken pox': ('chickenpox.jpg', 'Example of chickenpox lesions on a palm and wrist', 'CDC / J.D. Millar, MD, MPH, DTPH', '2878')
+} %}
+{% set reference = images.get(predicted_disease | default('') | trim | lower) %}
 <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header" style="background-color: #020606; color: white;">
+            <div class="modal-header bg-dark text-white">
                 <h5 class="modal-title" id="imageModalLabel">Disease Image</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body text-center">
-                <!-- Display the single disease image -->
-                <img src="{{ my_image if my_image else 'https://www.venkatcenter.com/wp-content/uploads/2020/03/Ringworm-fungal-infection.jpg' }}" 
-                alt="Image for {{ predicted_disease }}" 
-                style="width: 300px; height: auto; margin-top: 10px; border: 1px solid #ddd; border-radius: 5px;">
-<p style="margin-top: 10px;"><strong>{{ predicted_disease }}</strong></p> <!-- Display the disease name -->
-
-            </div>
-            <div class="modal-body">
-                <ul>
-                    {% for i in my_images %}
-                        <li>{{ i }}</li>
-                    {% endfor %}
-                </ul>
+                <p><strong>{{ predicted_disease }}</strong></p>
+                {% if reference %}
+                <figure id="disease-image-reference" class="mb-2">
+                    <img src="/images/disease/{{ reference[0] }}" alt="{{ reference[1] }}"
+                         class="img-fluid rounded border" style="max-height: 360px; width: auto;"
+                         onerror="this.closest('figure').hidden=true;document.getElementById('disease-image-error').hidden=false">
+                    <figcaption class="small text-muted mt-2">
+                        {{ reference[1] }}.
+                        <a href="https://wwwn.cdc.gov/phil/Details.aspx?pid={{ reference[3] }}">{{ reference[2] }} (CDC PHIL)</a>
+                    </figcaption>
+                </figure>
+                <p id="disease-image-error" role="status" hidden>The reference image could not load.</p>
+                {% else %}
+                <p class="text-muted">No reference image is available for this condition.</p>
+                {% endif %}
+                <p class="small text-muted mb-0">Educational reference only. Do not use photographs to diagnose a condition.</p>
             </div>
         </div>
     </div>
 </div>
+
 <script>
     const startSpeechRecognitionButton = document.getElementById('startSpeechRecognition');
     const transcriptionDiv = document.getElementById('transcription');
@@ -562,4 +570,3 @@
 </body>
 
 </html>
-

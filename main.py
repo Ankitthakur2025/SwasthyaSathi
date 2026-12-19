@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template, jsonify  # Import jsonify
+from flask import Flask, request, render_template, jsonify, send_from_directory  # Import jsonify
 import numpy as np
 import pandas as pd
 import pickle
@@ -62,6 +62,11 @@ def get_predicted_value(patient_symptoms):
 @app.route('/')
 def index():
     return render_template("index.html")
+
+@app.get("/images/disease/<path:filename>")
+def disease_image(filename):
+    return send_from_directory(ROOT / "public" / "images" / "disease", filename)
+
 
 # Define a route for the home page
 @app.route('/predict', methods=['GET', 'POST'])
